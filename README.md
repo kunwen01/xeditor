@@ -165,7 +165,7 @@ IDE_/
 ```markdown
 | 变量 | 示例值 |
 | --- | --- |
-| AMQP_LOG_URL | <raw>amqp://admin:pass@10.1.255.12:30073|mip_new_test|</raw> |
+| AMQP_LOG_URL | <raw>amqp://username:password@ip:port|xxx-db|</raw> |
 ```
 
 - 表格单元格中的 `|` 不会被当作列分隔符
