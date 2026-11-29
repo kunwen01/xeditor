@@ -1,4 +1,4 @@
-# IDE_ 混合文档编辑器 使用文档
+# xeditor 混合文档编辑器 使用文档
 
 在一个页面里同时编写 **Markdown**、`Python`、`HTML`、`SVG`、`CSV`、原文和 shell 脚本，并在浏览器中直接预览、编辑、运行；也可以切换到「脚本」工作区，像 IDE 一样打开本地项目文件、运行脚本和使用终端。
 
@@ -13,7 +13,7 @@
 ### 1.1 启动本地服务（推荐）
 
 ```powershell
-cd d:\IDE_
+cd d:\xeditor
 python server.py
 ```
 
@@ -53,7 +53,7 @@ python server.py --no-browser         # 不自动打开浏览器
 ## 2. 目录结构
 
 ```text
-IDE_/
+xeditor/
 ├─ index.html      编辑器页面（界面、解析、渲染、执行逻辑）
 ├─ server.py       静态文件服务 + 本地 Python / 脚本 / 文件 / 终端接口
 ├─ runtimes.json   脚本运行时配置（bash / powershell / pwsh / cmd / node）
@@ -388,7 +388,7 @@ Python 执行采用常驻子进程：同一解释器 + 同一项目目录共享�
 
 ## 13. runtimes.json
 
-脚本运行时配置文件位于 `IDE_/runtimes.json`，服务端按文件修改时间自动重新加载，改完无需重启服务。
+脚本运行时配置文件位于 `xeditor/runtimes.json`，服务端按文件修改时间自动重新加载，改完无需重启服务。
 
 结构（顶层直接是语言键，也兼容用 `runners` 包一层）：
 
@@ -445,7 +445,7 @@ const INSERT_SCRIPT_LANGUAGES = [
 
 ### 提示「未检测到本地服务」
 
-- 确认已在 `IDE_` 目录运行 `python server.py`
+- 确认已在 `xeditor` 目录运行 `python server.py`
 - 确认浏览器地址和端口与服务一致（默认 `http://127.0.0.1:8000/`）
 - 如果用了 `--host 0.0.0.0` 或反向代理，确保页面与接口同源
 
