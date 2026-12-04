@@ -2,7 +2,15 @@
 
 在一个页面里同时编写 **Markdown**、`Python`、`HTML`、`SVG`、`CSV`、原文和 shell 脚本，并在浏览器中直接预览、编辑、运行；也可以切换到「脚本」工作区，像 IDE 一样打开本地项目文件、运行脚本和使用终端。
 
-- 当前版本：`v0.1.42`（顶栏版本标识可确认页面是否为最新）
+## 两个核心亮点
+
+1. **在服务器环境运行本地 Python 代码**
+   启动 `python server.py` 后，文档里的 Python 代码块可以直接交给本机 Python 解释器执行，得到真实的运行结果；没有本机环境时，也可以一键切换到浏览器内的 Pyodide。
+
+2. **各种文档与脚本混编，预览和运行结果同屏**
+   Markdown、HTML、SVG、CSV、原文、流程图（Mermaid / PlantUML / Graphviz / D2 / Diagrams）以及 Bash / PowerShell / CMD / Node.js 服务端脚本可以写在同一个文件里：左侧写源码，右侧实时预览渲染效果，运行后结果直接显示在块内。
+
+- 当前版本：`v0.1.43`（顶栏版本标识可确认页面是否为最新）
 - 运行形态：纯静态页面 `index.html` + 可选的本地服务 `server.py`
 - 浏览器：Chrome / Edge 等现代浏览器（推荐 Chrome / Edge，以使用文件读写与 File System Access）
 
@@ -55,14 +63,17 @@ python server.py --no-browser         # 不自动打开浏览器
 ```text
 xeditor/
 ├─ index.html      编辑器页面（界面、解析、渲染、执行逻辑）
-├─ server.py       静态文件服务 + 本地 Python / 脚本 / 文件 / 终端接口
+├─ server.py       静态文件服务 + 本地 Python / 脚本 / 文件 / 终端 / 流程图渲染接口
 ├─ runtimes.json   脚本运行时配置（bash / powershell / pwsh / cmd / node）
+├─ diagram.json    流程图渲染配置（Kroki、PlantUML jar、D2 命令、Python）
 ├─ logo.png        顶栏品牌图
 ├─ mix.md.png      页面图标
 ├─ README.md       使用文档
 └─ vendor/
    ├─ mammoth.browser.min.js   Word（.docx）解析
-   └─ xlsx.full.min.js         Excel（.xlsx / .xls）解析
+   ├─ xlsx.full.min.js         Excel（.xlsx / .xls）解析
+   ├─ mermaid.min.js           Mermaid 流程图渲染（离线）
+   └─ viz-global.js            Graphviz 渲染（离线）
 ```
 
 ---
@@ -106,6 +117,11 @@ xeditor/
 | `svg` | 在白底画布中按容器宽度缩放渲染 |
 | `csv` | 自动解析为表格，支持逗号、制表符与引号 |
 | `markdown` | 显式声明的 Markdown 块 |
+| `mermaid` | Mermaid 流程图（浏览器本地渲染，离线可用） |
+| `plantuml` | PlantUML 图（本地 Java/plantuml.jar 或点击「在线渲染」） |
+| `graphviz`（别名 `dot`、`gv`） | Graphviz DOT 图（浏览器本地渲染，离线可用） |
+| `d2` | D2 流程图（本地 `d2` 命令或点击「在线渲染」） |
+| `diagrams` | Python `diagrams` 库生成的架构图（本地 Python 执行） |
 | `raw`（别名 `text` / `plain`） | 原样显示，不解析 Markdown 与 HTML |
 | `bash` / `sh` / `powershell` / `ps1` / `pwsh` / `cmd` / `bat` / `node` / `js` | 服务端脚本块 |
 
@@ -116,6 +132,7 @@ xeditor/
 点击顶栏「打开」：
 
 - 支持 `.md`、`.markdown`、`.mixed`、`.mmd`、`.txt`、`.html` / `.htm`
+- 支持 `.puml`、`.plantuml`、`.dot`、`.gv`、`.d2`（自动包裹为对应流程图块，保存时自动去掉围栏）
 - 支持 `.docx`、`.xlsx`、`.xls`（打开为只读 Office 预览）
 - 支持 `.py`、`.pyw`、`.js`、`.mjs`、`.cjs`、`.sh`、`.bash`、`.ps1`、`.cmd`、`.bat`（打开到脚本工作区）
 - `.doc`、`.ppt`、`.pptx` 暂不支持
@@ -126,7 +143,7 @@ xeditor/
 
 ### 4.3 插入块
 
-点击顶栏「插入块」，可选择 Python、HTML、SVG、CSV、Markdown、原文块、行内原文标签，以及配置好的服务端脚本。
+点击顶栏「插入块」，可选择 Python、HTML、SVG、CSV、Markdown、Mermaid / PlantUML / Graphviz / D2 / Diagrams 流程图、原文块、行内原文标签，以及配置好的服务端脚本。
 
 - **预览模式**：无论光标位置，固定追加到文档末尾，并滚动到底部
 - **编辑模式**：在当前光标位置插入；有选区时替换选区
@@ -141,6 +158,8 @@ xeditor/
 | Python | 支持 | 支持 | 代码区直接编辑 | 支持 |
 | 服务端脚本 | 支持 | 运行环境可用时支持 | 代码区直接编辑 | 支持 |
 | HTML / SVG / CSV / Markdown 围栏 | 支持 | — | 「编辑」按钮 | 支持 |
+| Mermaid / Graphviz 围栏 | 支持 | — | 「编辑」按钮 | 支持 |
+| PlantUML / D2 / Diagrams 围栏 | 支持 | — | 「编辑」按钮 | 支持 |
 | 原文块 `raw` | 支持 | — | — | 支持 |
 | 普通 Markdown 文本 | — | — | 预览中内联编辑 | — |
 
@@ -205,6 +224,37 @@ xeditor/
 
 - 支持 File System Access 的浏览器会弹出保存对话框，可选 Markdown 或 HTML 类型
 - 不支持的浏览器会直接下载文件（默认名 `note.mix.md`）
+
+### 4.9 流程图
+
+支持 `mermaid`、`plantuml`、`graphviz`（`dot` / `gv`）、`d2`、`diagrams` 五种围栏，预览卡片会自动渲染图形，并提供「复制」「编辑」按钮；编辑源码后会立即写回文档并重新渲染。
+
+| 类型 | 渲染方式 |
+| --- | --- |
+| Mermaid | 浏览器加载 `vendor/mermaid.min.js` 本地渲染，离线可用 |
+| Graphviz | 浏览器加载 `vendor/viz-global.js`（Graphviz WASM）本地渲染，离线可用 |
+| PlantUML | 本地检测 `plantuml` 命令或 Java + `plantuml.jar`；未检测到时显示提示，可点击「在线渲染」使用 Kroki |
+| D2 | 本地检测 `d2` 命令；未检测到时显示提示，可点击「在线渲染」使用 Kroki |
+| Diagrams | 通过本地 Python 执行 `diagrams` 代码并回传图片；需要该 Python 已安装 `diagrams` 与 Graphviz（`dot`） |
+
+「在线渲染」会把当前块的源码发送到 `diagram.json` 中配置的 Kroki 服务（默认 `https://kroki.io`），只有手动点击才会执行。离线环境可将 `kroki_url` 置空或改为内网 Kroki 地址。
+
+PlantUML 本地渲染：
+
+```text
+1. 安装 Java
+2. 下载 plantuml.jar 放到 xeditor/vendor/plantuml.jar
+   （或把完整路径写入 diagram.json 的 plantuml_jar）
+```
+
+Diagrams 本地渲染：
+
+```powershell
+python -m pip install diagrams
+# 并安装 Graphviz，使 dot 命令在 PATH 中可用
+```
+
+Diagrams 代码建议使用 `with Diagram("名称", show=False):`，避免服务端尝试打开图片查看器。
 
 ---
 
@@ -378,6 +428,7 @@ xeditor/
 | POST | `/api/python/run` | 执行 Python 代码或脚本文件 |
 | POST | `/api/python/reset` | 结束当前项目目录的 Python 会话 |
 | POST | `/api/script/run` | 按 `runtimes.json` 执行脚本 |
+| POST | `/api/diagram/render` | 渲染 PlantUML / D2 / Diagrams，或代理 Kroki 在线渲染 |
 | POST | `/api/fs/write` | 写入文本文件（UTF-8） |
 | POST | `/api/fs/delete` | 删除文件或目录（禁止删除服务目录和磁盘根目录） |
 | POST | `/api/terminal/exec` | 执行终端命令并返回输出与当前目录 |
@@ -433,13 +484,37 @@ const INSERT_SCRIPT_LANGUAGES = [
 
 该配置只影响插入菜单；能否执行仍由 `runtimes.json` 决定。
 
+### 13.1 diagram.json
+
+流程图渲染配置位于 `xeditor/diagram.json`，服务端按文件修改时间自动重新加载。
+
+```json
+{
+  "kroki_url": "https://kroki.io",
+  "plantuml_jar": "",
+  "plantuml_command": [],
+  "d2_command": [],
+  "python": ""
+}
+```
+
+| 字段 | 说明 |
+| --- | --- |
+| `kroki_url` | 在线渲染地址；置空则不显示「在线渲染」按钮 |
+| `plantuml_jar` | `plantuml.jar` 完整路径；为空时自动查找 `vendor/plantuml.jar` |
+| `plantuml_command` | 自定义 PlantUML 命令数组，会自动追加 `-pipe -tsvg` |
+| `d2_command` | 自定义 D2 命令数组，默认使用 PATH 中的 `d2` |
+| `python` | Diagrams 使用的 Python 路径；为空时使用启动 `server.py` 的解释器，前端配置了本地 Python 时优先使用本地 Python |
+
+Mermaid 与 Graphviz 在浏览器本地渲染，不需要服务端配置。
+
 ---
 
 ## 14. 常见问题
 
 ### 页面不是最新版
 
-- 查看顶栏版本号，应为 `v0.1.42`
+- 查看顶栏版本号，应为 `v0.1.43`
 - 使用 `Ctrl+F5` 强制刷新
 - 通过 `server.py` 打开时，HTML 页面已设置 `no-store`，一般无需担心缓存
 
@@ -483,6 +558,14 @@ python server.py --port 8001
 - 检查命令是否在 `PATH` 中，或在配置中使用绝对路径
 - PowerShell 7（`pwsh`）、Bash 未安装时会显示不可用，可改用已安装的 Shell
 
+### 流程图不显示或提示缺少渲染环境
+
+- Mermaid / Graphviz 确认 `vendor/mermaid.min.js`、`vendor/viz-global.js` 存在；缺失时会尝试从 CDN 加载，离线环境需保留本地文件
+- PlantUML：安装 Java 并放置 `vendor/plantuml.jar`，或点击卡片上的「在线渲染」
+- D2：安装 `d2` 命令行工具并加入 PATH，或使用「在线渲染」
+- Diagrams：确认当前 Python 已 `pip install diagrams`，且 `dot` 命令可用
+- 在线渲染失败时检查 `diagram.json` 的 `kroki_url` 以及本机网络
+
 ### 保存变成了下载
 
 - 浏览器不支持 File System Access API（如 Firefox / Safari），会以下载方式导出
@@ -515,6 +598,7 @@ python server.py --port 8001
 
 - `server.py` 默认只监听 `127.0.0.1`，不要直接暴露到公网
 - 本地服务可以读取、写入、删除当前用户有权限的任意路径，并能执行命令
+- 「在线渲染」会把对应流程图源码发送到 `diagram.json` 配置的 Kroki 地址，请勿在不可信环境使用或将其指向公共服务的场景下编辑敏感内容
 - 只打开和运行可信来源的文档与脚本
 - 不要在不了解代码内容时点击「运行全部 Python」或运行未知脚本
 - 所有代码都在本机执行，编辑器不会把内容上传到远端服务（Pyodide 运行时从 CDN 加载）

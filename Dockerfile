@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY server.py index.html runtimes.json logo.png mix.md.png ./
+COPY server.py index.html runtimes.json diagram.json logo.png mix.md.png ./
 COPY vendor ./vendor
 
 RUN groupadd --gid 10001 xeditor \
