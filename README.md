@@ -1,14 +1,14 @@
 # xeditor 混合文档编辑器 使用文档
 
+> ### 两个核心亮点
+>
+> **1. 在服务器环境运行本地 Python 代码**
+> 启动 `python server.py` 后，文档里的 Python 代码块直接交给本机 Python 解释器执行，拿到真实的运行结果；没有本机环境时，也可以一键切换到浏览器内的 Pyodide。
+>
+> **2. 各种文档与脚本混编，预览和运行结果同屏**
+> Markdown、HTML、SVG、CSV、原文、流程图（Mermaid / PlantUML / Graphviz / D2 / Diagrams）以及 Bash / PowerShell / CMD / Node.js 服务端脚本写在同一个文件里：左侧写源码，右侧实时预览渲染效果，运行结果直接显示在块内。
+
 在一个页面里同时编写 **Markdown**、`Python`、`HTML`、`SVG`、`CSV`、原文和 shell 脚本，并在浏览器中直接预览、编辑、运行；也可以切换到「脚本」工作区，像 IDE 一样打开本地项目文件、运行脚本和使用终端。
-
-## 两个核心亮点
-
-1. **在服务器环境运行本地 Python 代码**
-   启动 `python server.py` 后，文档里的 Python 代码块可以直接交给本机 Python 解释器执行，得到真实的运行结果；没有本机环境时，也可以一键切换到浏览器内的 Pyodide。
-
-2. **各种文档与脚本混编，预览和运行结果同屏**
-   Markdown、HTML、SVG、CSV、原文、流程图（Mermaid / PlantUML / Graphviz / D2 / Diagrams）以及 Bash / PowerShell / CMD / Node.js 服务端脚本可以写在同一个文件里：左侧写源码，右侧实时预览渲染效果，运行后结果直接显示在块内。
 
 - 当前版本：`v0.1.44`（顶栏版本标识可确认页面是否为最新）
 - 运行形态：纯静态页面 `index.html` + 可选的本地服务 `server.py`
