@@ -10,7 +10,7 @@
 2. **各种文档与脚本混编，预览和运行结果同屏**
    Markdown、HTML、SVG、CSV、原文、流程图（Mermaid / PlantUML / Graphviz / D2 / Diagrams）以及 Bash / PowerShell / CMD / Node.js 服务端脚本可以写在同一个文件里：左侧写源码，右侧实时预览渲染效果，运行后结果直接显示在块内。
 
-- 当前版本：`v0.1.43`（顶栏版本标识可确认页面是否为最新）
+- 当前版本：`v0.1.44`（顶栏版本标识可确认页面是否为最新）
 - 运行形态：纯静态页面 `index.html` + 可选的本地服务 `server.py`
 - 浏览器：Chrome / Edge 等现代浏览器（推荐 Chrome / Edge，以使用文件读写与 File System Access）
 
@@ -514,7 +514,7 @@ Mermaid 与 Graphviz 在浏览器本地渲染，不需要服务端配置。
 
 ### 页面不是最新版
 
-- 查看顶栏版本号，应为 `v0.1.43`
+- 查看顶栏版本号，应为 `v0.1.44`
 - 使用 `Ctrl+F5` 强制刷新
 - 通过 `server.py` 打开时，HTML 页面已设置 `no-store`，一般无需担心缓存
 
